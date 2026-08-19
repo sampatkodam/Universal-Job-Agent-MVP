@@ -1,0 +1,4 @@
+async function loadPolicies(){const r=await fetch('/api/policies');const p=await r.json();document.getElementById('policies').innerHTML=p.map(x=>`<div class="pill"><b>${x.platform}</b> · Discover: ${x.discovery} · Fill: ${x.fill} · Submit: ${x.submit}</div>`).join('')}
+loadPolicies();
+document.getElementById('jobform').addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));const r=await fetch('/jobs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});const x=await r.json();document.getElementById('result').textContent=`Score ${Math.round(x.score)} → ${x.decision}`;setTimeout(()=>location.reload(),700)});
+async function prepare(id){const r=await fetch('/api/prepare/'+id,{method:'POST'});const x=await r.json();alert(x.cover_letter||x.error||'Prepared')}
